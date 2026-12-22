@@ -1,18 +1,13 @@
 {
-  "_comment": "Footer links, tooltips, and labels.",
+  "_comment": "Footer labels and copyright.",
   "phone": {
-    "tel": "01782313471",
-    "ariaLabel": "Telefon",
-    "tooltip": "0178 / 231 347 1"
+    "ariaLabel": "Telefon"
   },
   "email": {
-    "ariaLabel": "E-Mail",
-    "tooltip": "walkandpaw@gmail.com"
+    "ariaLabel": "E-Mail"
   },
   "instagram": {
-    "url": "https://www.instagram.com/walknpaw",
-    "ariaLabel": "Instagram",
-    "tooltip": "instagram.com/walknpaw"
+    "ariaLabel": "Instagram"
   },
   "legal": {
     "_comment": "Footer legal links.",

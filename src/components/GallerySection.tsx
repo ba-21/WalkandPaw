@@ -11,6 +11,8 @@ export function GallerySection() {
             <img
               src={image.src}
               alt={image.alt}
+              width="448"
+              height="435"
               loading="lazy"
               decoding="async"
             />

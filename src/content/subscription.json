@@ -1,0 +1,51 @@
+{
+  "title": "Abo-Modell",
+  "intro": "Mit festen Tagen hat dein Hund einen sicheren Platz in seiner Gruppe.",
+  "benefitsTitle": "Was dein Hund davon hat",
+  "benefits": [
+    "Dein Hund trifft vertraute Hunde und kann in Ruhe Freundschaften schließen.",
+    "Ich stelle die Gruppe so zusammen, dass die Hunde gut miteinander auskommen. Dabei achte ich auf Ruhe und Sicherheit.",
+    "Alter, Fitness, Temperament und Vorlieben deines Hundes bestimmen, wie wir die Runde gestalten.",
+    "Regelmäßige Bewegung, Abwechslung und kleine Aufgaben unterwegs fordern Kopf und Nase."
+  ],
+  "plansTitle": "Dein Monatsplan",
+  "frequencyLabel": "Pro Woche",
+  "priceLabel": "Pro Monat",
+  "daysLabel": "Ausfalltage",
+  "plans": [
+    {
+      "frequency": 1,
+      "price": 132,
+      "days": 6
+    },
+    {
+      "frequency": 2,
+      "price": 252,
+      "days": 12
+    },
+    {
+      "frequency": 3,
+      "price": 378,
+      "days": 18
+    },
+    {
+      "frequency": 4,
+      "price": 472,
+      "days": 24
+    },
+    {
+      "frequency": 5,
+      "price": 590,
+      "days": 30
+    }
+  ],
+  "billing": "Die Monatsbeiträge gelten für vier Wochen. Hat ein Monat mehr Betreuungstage, passe ich den Beitrag anteilig an. Bei häufigeren Terminen sinkt der Preis pro Runde je nach Modell.",
+  "holiday": "Planst du Urlaub? Je nach Abo kann ich die in der Tabelle genannten Ausfalltage berücksichtigen.",
+  "extrasTitle": "Zusätzliche Leistungen",
+  "extras": [
+    "Eine zusätzliche Runde kostet 35 €.",
+    "Für einen zweiten Hund aus demselben Haushalt bekommst du 20 % Rabatt."
+  ],
+  "contactLabel": "Abo unverbindlich anfragen",
+  "subject": "Abo-Anfrage bei Walk'n Paw"
+}

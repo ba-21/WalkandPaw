@@ -1,0 +1,4 @@
+interface:
+  display_name: "React Vite TypeScript App"
+  short_description: "Scaffold a minimal typed Vite React app"
+  default_prompt: "Use $react-vite-typescript-app to create a new React, Vite, and TypeScript application."

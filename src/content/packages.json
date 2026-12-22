@@ -1,21 +1,20 @@
 {
-  "_comment": "Package cards and pricing notes.",
-  "title": "Pakete",
+  "title": "Pakete & Preise",
   "packages": [
     {
-      "title": "Paket 1",
-      "subtitle": "Stempelkarte (5 Walks)",
-      "price": "25€ pro Walk"
+      "title": "Stempelkarte",
+      "subtitle": "Flexible Termine",
+      "price": "35 € pro Spaziergang"
     },
     {
-      "title": "Paket 2",
-      "subtitle": "Einzelbuchung",
-      "price": "30€ pro Walk"
+      "title": "Einzelrunde",
+      "subtitle": "Einmalige Buchung",
+      "price": "40 € pro Spaziergang"
     }
   ],
   "notes": [
-    "Ein Walk entspricht eine Stunde inkl. Hol- und Bringservice.",
-    "0,40€/km Anfahrtpauschale außerhalb von Magdeburg",
-    "Absagefrist spätestens 24 Stunden, aber am besten so früh wie möglich."
+    "Wir gehen mindestens 60 Minuten spazieren. Fürs Abholen und Zurückbringen plane ich extra Zeit ein. Beides ist im Preis enthalten.",
+    "Außerhalb von Magdeburg berechne ich 0,40 € pro Kilometer für die Anfahrt.",
+    "Bitte sag deinen Termin so früh wie möglich ab, spätestens 48 Stunden im Voraus."
   ]
 }

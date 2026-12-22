@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
+import { ModalBoundary, ModalStatus } from './components/modals/ModalBoundary'
 import { AboutSection } from './components/AboutSection'
 import { FooterSection } from './components/FooterSection'
 import { GallerySection } from './components/GallerySection'
@@ -6,26 +7,34 @@ import { HeroSection } from './components/HeroSection'
 import { IndividualCareSection } from './components/IndividualCareSection'
 import { PackagesSection } from './components/PackagesSection'
 import { ReviewsSection } from './components/ReviewsSection'
+import { StickyHeader } from './components/StickyHeader'
 import { WelcomeSection } from './components/WelcomeSection'
 import { WhyDogwalkingSection } from './components/WhyDogwalkingSection'
-import { ContactModal } from './components/modals/ContactModal'
-import { LegalModal } from './components/modals/LegalModal'
-import { MapModal } from './components/modals/MapModal'
+
+const ContactModal = lazy(() =>
+  import('./components/modals/ContactModal').then(({ ContactModal }) => ({ default: ContactModal })),
+)
+const LegalModal = lazy(() =>
+  import('./components/modals/LegalModal').then(({ LegalModal }) => ({ default: LegalModal })),
+)
+const MapModal = lazy(() =>
+  import('./components/modals/MapModal').then(({ MapModal }) => ({ default: MapModal })),
+)
+
+type ActiveModal = 'contact' | 'subscription' | 'map' | 'impressum' | 'agb'
 
 export default function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [legalModal, setLegalModal] = useState<'impressum' | 'agb' | null>(null)
-  const [isMapModalOpen, setIsMapModalOpen] = useState(false)
-
-  const openModal = () => setIsModalOpen(true)
-  const closeModal = () => setIsModalOpen(false)
-  const openMapModal = () => setIsMapModalOpen(true)
-  const closeMapModal = () => setIsMapModalOpen(false)
+  const heroRef = useRef<HTMLElement>(null)
+  const [activeModal, setActiveModal] = useState<ActiveModal | null>(null)
+  const openModal = () => setActiveModal('contact')
+  const enquire = () => setActiveModal('subscription')
+  const closeModal = () => setActiveModal(null)
 
   return (
-    <div className="page">
+    <div className="page" id="top">
+      <StickyHeader heroRef={heroRef} onOpenModal={openModal} />
       <div className="bento-grid">
-        <HeroSection onOpenModal={openModal} />
+        <HeroSection ref={heroRef} onOpenModal={openModal} />
 
         <WelcomeSection />
 
@@ -33,22 +42,30 @@ export default function App() {
 
         <IndividualCareSection />
 
-        <PackagesSection />
+        <PackagesSection onEnquire={enquire} />
 
         <GallerySection />
 
-        <AboutSection onOpenMapModal={openMapModal} />
+        <AboutSection onOpenMapModal={() => setActiveModal('map')} />
 
         <ReviewsSection />
 
-        <FooterSection onOpenModal={openModal} onOpenLegal={setLegalModal} />
+        <FooterSection onOpenModal={openModal} onOpenLegal={setActiveModal} />
       </div>
 
-      <ContactModal isOpen={isModalOpen} onClose={closeModal} />
-
-      <MapModal isOpen={isMapModalOpen} onClose={closeMapModal} />
-
-      <LegalModal active={legalModal} onClose={() => setLegalModal(null)} />
+      {activeModal && (
+        <ModalBoundary onClose={closeModal}>
+          <Suspense fallback={<ModalStatus onClose={closeModal} />}>
+            {activeModal === 'contact' || activeModal === 'subscription' ? (
+              <ContactModal isOpen subscription={activeModal === 'subscription'} onClose={closeModal} />
+            ) : activeModal === 'map' ? (
+              <MapModal isOpen onClose={closeModal} />
+            ) : (
+              <LegalModal active={activeModal} onClose={closeModal} />
+            )}
+          </Suspense>
+        </ModalBoundary>
+      )}
     </div>
   )
 }

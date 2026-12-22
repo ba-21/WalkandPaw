@@ -1,26 +1,29 @@
+import abo from '../../content/subscription.json'
+import business from '../../content/business.json'
 import { BaseModal } from './BaseModal'
 import contactContent from '../../content/contact-modal.json'
 
 type ContactModalProps = {
   isOpen: boolean
+  subscription: boolean
   onClose: () => void
 }
 
-export function ContactModal({ isOpen, onClose }: ContactModalProps) {
+export function ContactModal({ isOpen, subscription, onClose }: ContactModalProps) {
   return (
     <BaseModal
       isOpen={isOpen}
       onClose={onClose}
       titleId="contact-title"
-      title={contactContent.title}
+      title={subscription ? abo.contactLabel : contactContent.title}
       closeLabel={contactContent.closeLabel}
     >
       <form
         className="modal-form"
-        action={contactContent.form.action}
+        action={`https://formsubmit.co/${business.email}`}
         method="POST"
       >
-        <input type="hidden" name="_subject" value={contactContent.form.subject} />
+        <input type="hidden" name="_subject" value={subscription ? abo.subject : contactContent.form.subject} />
         <input
           type="text"
           name={contactContent.form.honeyField}

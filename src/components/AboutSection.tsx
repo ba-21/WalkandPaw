@@ -22,6 +22,10 @@ export function AboutSection({ onOpenMapModal }: AboutSectionProps) {
               className="about-map"
               src={aboutContent.map.image}
               alt={aboutContent.map.alt}
+              width="960"
+              height="678"
+              loading="lazy"
+              decoding="async"
             />
           </button>
         </div>
@@ -29,6 +33,10 @@ export function AboutSection({ onOpenMapModal }: AboutSectionProps) {
           className="about-image"
           src={aboutContent.portrait.image}
           alt={aboutContent.portrait.alt}
+          width="512"
+          height="512"
+          loading="lazy"
+          decoding="async"
         />
       </div>
     </section>

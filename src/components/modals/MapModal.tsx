@@ -21,6 +21,9 @@ export function MapModal({ isOpen, onClose }: MapModalProps) {
           className="map-modal-image"
           src={mapContent.image.src}
           alt={mapContent.image.alt}
+          width="960"
+          height="678"
+          decoding="async"
         />
       </div>
     </BaseModal>

@@ -7,6 +7,31 @@ content:
     label: Marketing Site
     type: group
     items:
+      - name: business
+        label: Business contact details
+        type: file
+        path: src/content/business.json
+        format: json
+        fields:
+          - name: tel
+            label: Phone number for calls (digits only)
+            type: string
+            required: true
+          - name: phoneDisplay
+            label: Display number (same digits, formatted)
+            type: string
+            required: true
+          - name: email
+            label: Public email and FormSubmit recipient (email address only)
+            type: string
+            required: true
+            pattern:
+              regex: '^[^@\s/?#]+@[^@\s/?#]+\.[^@\s/?#]+$'
+              message: Enter a single email address.
+          - name: instagram
+            label: Instagram profile URL
+            type: string
+            required: true
       - name: sections
         label: Sections
         type: group
@@ -27,21 +52,24 @@ content:
               - name: brandName
                 label: Brand name
                 type: string
-              - name: phone
-                type: object
-                fields:
-                  - name: display
-                    label: Display value
-                    type: string
-                  - name: tel
-                    label: Tel value
-                    type: string
-                  - name: ariaLabel
-                    label: Aria label
-                    type: string
               - name: cta
                 label: CTA label
                 type: string
+              - name: navigation
+                label: Navigation and compact header
+                type: object
+                fields:
+                  - name: services
+                    type: string
+                  - name: packages
+                    type: string
+                  - name: reviews
+                    type: string
+                  - name: top
+                    label: Back to top accessible label
+                    type: string
+                  - name: contact
+                    type: string
               - name: location
                 type: object
                 fields:
@@ -52,9 +80,6 @@ content:
                     type: string
                   - name: instagramAriaLabel
                     label: Instagram aria label
-                    type: string
-                  - name: instagramUrl
-                    label: Instagram URL
                     type: string
           - name: welcome
             label: Welcome
@@ -167,10 +192,61 @@ content:
                   - name: subtitle
                     type: string
                   - name: price
+                    label: Price
                     type: string
               - name: notes
                 type: text
                 list: true
+          - name: subscription
+            label: Subscription and pricing
+            type: file
+            path: src/content/subscription.json
+            format: json
+            fields:
+              - name: title
+                type: string
+              - name: intro
+                type: text
+              - name: benefitsTitle
+                type: string
+              - name: benefits
+                type: text
+                list: true
+              - name: plansTitle
+                type: string
+              - name: frequencyLabel
+                type: string
+              - name: priceLabel
+                type: string
+              - name: daysLabel
+                type: string
+              - name: plans
+                label: Monthly plans
+                type: object
+                list: true
+                fields:
+                  - name: frequency
+                    label: Walks per week
+                    type: number
+                  - name: price
+                    label: Monthly price in euros
+                    type: number
+                  - name: days
+                    label: Planned absence days
+                    type: number
+              - name: billing
+                type: text
+              - name: holiday
+                type: text
+              - name: extrasTitle
+                type: string
+              - name: extras
+                type: text
+                list: true
+              - name: contactLabel
+                type: string
+              - name: subject
+                type: string
           - name: reviews
             label: Reviews
             type: file
@@ -198,6 +274,22 @@ content:
         label: Modals
         type: group
         items:
+          - name: modal-status
+            label: Dialog loading and error messages
+            type: file
+            path: src/content/modal-status.json
+            format: json
+            fields:
+              - name: loading
+                type: string
+              - name: error
+                type: string
+              - name: reload
+                label: Reload button
+                type: string
+              - name: close
+                label: Close button
+                type: string
           - name: contact-modal
             label: Contact modal
             type: file
@@ -212,9 +304,6 @@ content:
               - name: form
                 type: object
                 fields:
-                  - name: action
-                    label: Form action URL
-                    type: string
                   - name: subject
                     label: Email subject
                     type: string
@@ -358,13 +447,8 @@ content:
           - name: phone
             type: object
             fields:
-              - name: tel
-                label: Tel value
-                type: string
               - name: ariaLabel
                 label: Aria label
-                type: string
-              - name: tooltip
                 type: string
           - name: email
             type: object
@@ -372,18 +456,11 @@ content:
               - name: ariaLabel
                 label: Aria label
                 type: string
-              - name: tooltip
-                type: string
           - name: instagram
             type: object
             fields:
-              - name: url
-                label: URL
-                type: string
               - name: ariaLabel
                 label: Aria label
-                type: string
-              - name: tooltip
                 type: string
           - name: legal
             type: object

@@ -1,15 +1,19 @@
+import type { Ref } from 'react'
+import { SectionLinks } from './SectionLinks'
+import business from '../content/business.json'
 import { withDelay } from '../utils/withDelay'
 import heroContent from '../content/hero.json'
 import { IconButton } from './ui/IconButton'
 import { IconLink } from './ui/IconLink'
 
 type HeroSectionProps = {
+  ref: Ref<HTMLElement>
   onOpenModal: () => void
 }
 
-export function HeroSection({ onOpenModal }: HeroSectionProps) {
+export function HeroSection({ ref, onOpenModal }: HeroSectionProps) {
   return (
-    <header className="card hero span-12" style={withDelay(0)}>
+    <header ref={ref} className="card hero span-12" style={withDelay(0)}>
       <div className="brand">
         <img
           className="logo"
@@ -33,11 +37,11 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         <div className="hero-phone-row">
           <a
             className="hero-phone tahu"
-            href={`tel:${heroContent.phone.tel}`}
-            aria-label={heroContent.phone.ariaLabel}
+            href={`tel:${business.tel}`}
+            aria-label={`Telefon ${business.phoneDisplay.replace(' / ', ' ')}`}
           >
             <img src="/assets/icons/telefon.svg" alt="" aria-hidden="true" />
-            {heroContent.phone.display}
+            {business.phoneDisplay}
           </a>
           <div className="hero-phone-icons">
             <IconButton
@@ -48,7 +52,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             />
             <IconLink
               className="hero-contact-icon hero-contact-icon--instagram"
-              href={heroContent.location.instagramUrl}
+              href={business.instagram}
               target="_blank"
               rel="noreferrer"
               ariaLabel={heroContent.location.instagramAriaLabel}
@@ -62,11 +66,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         <button className="cta" type="button" onClick={onOpenModal}>
           {heroContent.cta}
         </button>
-        <nav className="hero-links" aria-label="Schnellnavigation">
-          <a href="#leistungen">Leistungen</a>
-          <a href="#pakete">Pakete</a>
-          <a href="#kundenstimmen">Kundenstimmen</a>
-        </nav>
+        <SectionLinks />
       </div>
     </header>
   )

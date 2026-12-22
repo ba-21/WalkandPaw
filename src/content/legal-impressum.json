@@ -1,7 +1,7 @@
 {
     "_comment":  "Impressum content split into sections and paragraphs.",
     "title":  "Impressum",
-    "closeLabel":  "Schliessen",
+    "closeLabel":  "Schließen",
     "sections":  [
                      {
                          "title":  "ANGABEN GEMÄSS §5 TMG",
@@ -18,7 +18,7 @@
                          "title":  "Kontakt",
                          "paragraphs":  [
                                             {
-                                                "text":  "Telefon: 01782313471 E-Mail: walkandpaw@gmail.com"
+                                                "text":  "Telefon: {tel} E-Mail: {email}"
                                             }
                                         ]
                      },

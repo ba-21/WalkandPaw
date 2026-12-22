@@ -3,22 +3,22 @@
   "images": [
     {
       "src": "/assets/images/dogWalking/dogWalking_01.jpeg",
-      "alt": "Professional, individual dog walking relationship and premium service in Magdeburg.",
+      "alt": "Eine Frau führt drei Hunde an der Leine über einen von Bäumen gesäumten Gehweg.",
       "className": "tall"
     },
     {
       "src": "/assets/images/dogWalking/dogWalking_02.jpeg",
-      "alt": "Individual dog walking service building a trusted relationship in Magdeburg.",
+      "alt": "Eine Frau geht mit vier Hunden auf einem Feldweg zwischen grünen Feldern spazieren.",
       "className": "tall"
     },
     {
       "src": "/assets/images/dogWalking/dogWalking_03.jpeg",
-      "alt": "Premium dog walking service with professional care for active dogs.",
+      "alt": "Mehrere Hunde laufen an langen Leinen mit einer Frau über einen geschwungenen Schotterweg.",
       "className": "tall"
     },
     {
       "src": "/assets/images/dogWalking/dogWalking_04.jpeg",
-      "alt": "Happy dogs after a professional dog walking service in Magdeburg.",
+      "alt": "Zwei große Hunde sitzen im trockenen Gras neben einem kleinen weißen Hund.",
       "className": "no-crop narrow",
       "label": "We Love It !"
     }

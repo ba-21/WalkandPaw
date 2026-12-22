@@ -11,8 +11,8 @@ export function WhyDogwalkingSection() {
     >
       <h2 className="section-title">{whyDogwalkingContent.title}</h2>
       <div className="copy">
-        {whyDogwalkingContent.paragraphs.map((paragraph, index) => (
-          <p key={`why-${index}`}>{paragraph}</p>
+        {whyDogwalkingContent.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
     </section>
